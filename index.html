@@ -1229,7 +1229,7 @@ profile=function(){_profile52();let who=LOGIN_DEMO[authed()]||'';modal.insertAdj
 /* ===== 서비스 운영: 게시판 통합(메인 배너·공지사항·자료실), 팝업 연결 방식, 일시(시간) ===== */
 let postKind='공지사항'
 const NOTICE_CATS=['공지','이벤트','점검']
-const OPS_TOP=[['게시판',[0,1]],['팝업',[2]],['프로필 꾸미기',[6]],['FAQ',[3]],['약관',[4]],['알림톡 이력',[5]]]
+const OPS_TOP=[['메인 배너',[0]],['게시판',[1]],['팝업',[2]],['프로필 꾸미기',[6]],['FAQ',[3]],['약관',[4]],['알림톡 이력',[5]]]
 function nowStr(){let d=new Date(Date.now()+9*3600e3).toISOString();return d.slice(0,16)}
 var dtShow=v=>v?v.replace('T',' ').replaceAll('-','.'):''
 function normDT(v,end){if(!v)return '';return v.length===10?v+(end?'T23:59':'T00:00'):v}
@@ -1245,7 +1245,7 @@ try{localStorage.setItem('yolkOps52',JSON.stringify(db))}catch{}}
 postStatus=function(r){let n=nowStr();if(!r[isPhoto()?3:2])return '숨김';if(r[6]&&r[6]<n)return '종료';if(r[5]&&r[5]>n)return '예약';return '노출 중'}
 pStat=p=>{let n=nowStr();return !p[2]?'숨김':p[6]&&p[6]<n?'종료':p[5]&&p[5]>n?'예약':'노출 중'}
 function opsTabs(){let top=OPS_TOP.find(t=>t[1].includes(mode))
-return '<div class="tab">'+OPS_TOP.map(([n,ms])=>btn(n,'mode='+ms[0]+';publish()',ms.includes(mode)?'sel':'')).join('')+'</div>'+(top&&top[0]==='게시판'?'<div class="subtab">'+[['메인 배너',0,''],['공지사항',1,'공지사항'],['자료실',1,'자료실']].map(([n,m,k])=>'<button type="button" class="'+(mode===m&&(m===0||postKind===k)?'on':'')+'" onclick="mode='+m+(k?";postKind='"+k+"'":'')+';publish()">'+n+'</button>').join('')+'</div>':'')}
+return '<div class="tab">'+OPS_TOP.map(([n,ms])=>btn(n,'mode='+ms[0]+';publish()',ms.includes(mode)?'sel':'')).join('')+'</div>'+(top&&top[0]==='게시판'?'<div class="subtab">'+[['공지사항',1,'공지사항'],['자료실',1,'자료실']].map(([n,m,k])=>'<button type="button" class="'+(mode===m&&postKind===k?'on':'')+'" onclick="mode='+m+(k?";postKind='"+k+"'":'')+';publish()">'+n+'</button>').join('')+'</div>':'')}
 const opsName=()=>mode===1?(postKind==='자료실'?'자료':'공지사항'):['배너','','팝업','FAQ','약관'][mode]
 const opsGroup=()=>mode===1?postKind:groups[mode]
 function opsRows(){let a=currentPosts();return a.map((r,i)=>[r,i]).filter(([r])=>mode!==1||(r[7]?.type||'공지사항')===postKind)}
