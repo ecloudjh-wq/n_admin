@@ -460,7 +460,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 <td>노른자국어 1개월 이용권 / 12개월 이용권</td></tr>
 <tr>
 <th scope="row">적용 학생</th>
-<td><span data-pay="names">결제 화면에서 선택한 학생</span></td></tr>
+<td><span data-pay="names">[학생 이름]</span></td></tr>
 <tr>
 <th scope="row">제공 콘텐츠</th>
 <td>학생의 급수 및 단락에 따른 문해력 진단, 기본 학습, 어휘 특강, 복습 및 단락 평가 등</td></tr>
@@ -475,10 +475,10 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 <td>Google Play 인앱 결제</td></tr>
 <tr>
 <th scope="row">최초 결제일</th>
-<td><span data-pay="start">최초 결제가 완료된 날</span></td></tr>
+<td><span data-pay="start">[날짜]</span></td></tr>
 <tr>
 <th scope="row">다음 결제 예정일</th>
-<td><span data-pay="next">결제 화면에 표시된 다음 결제 예정일</span></td></tr>
+<td><span data-pay="next">[날짜]</span></td></tr>
 <tr>
 <th scope="row">자동갱신</th>
 <td>1개월 이용권: 해지 전까지 매월 자동결제 / 12개월 이용권: 해지 전까지 매년 자동결제</td></tr>
@@ -752,19 +752,19 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 <td>노른자국어 1개월 이용권 / 12개월 이용권</td></tr>
 <tr>
 <th scope="row">적용 학생</th>
-<td><span data-pay="names">결제 화면에서 선택한 학생</span></td></tr>
+<td><span data-pay="names">[학생 이름]</span></td></tr>
 <tr>
 <th scope="row">정기결제 금액</th>
 <td>학생 1인당 1개월 이용권 9,900원 / 12개월 이용권 109,000원<br>최종 결제 금액은 선택한 학생 수에 따라 달라집니다.</td></tr>
 <tr>
 <th scope="row">최초 이용기간</th>
-<td><span data-pay="start">결제 화면에 표시된 이용 시작일</span> ~ <span data-pay="end">이용 종료일</span></td></tr>
+<td><span data-pay="start">[시작일]</span> ~ <span data-pay="end">[종료일]</span></td></tr>
 <tr>
 <th scope="row">최초 결제일</th>
-<td><span data-pay="start">최초 결제가 완료된 날</span></td></tr>
+<td><span data-pay="start">[결제일]</span></td></tr>
 <tr>
 <th scope="row">다음 결제 예정일</th>
-<td><span data-pay="next">결제 화면에 표시된 다음 결제 예정일</span></td></tr>
+<td><span data-pay="next">[다음 결제일]</span></td></tr>
 <tr>
 <th scope="row">결제수단</th>
 <td>Google Play에 등록된 결제수단</td></tr>
@@ -1029,7 +1029,7 @@ all('.go').forEach(b=>b.innerHTML='<svg width="10" height="16" fill="none" strok
 const PAYMENT={students:['김학생','이학생','박학생','정학생'],price:9900,start:'2026.08.20',end:'2026.09.19',next:'2026.09.20',until:'2026.08.27',after:'2026.08.28'};
 const payText={...PAYMENT,names:PAYMENT.students.join(', '),dots:PAYMENT.students.join(' · '),count:PAYMENT.students.length,total:(PAYMENT.price*PAYMENT.students.length).toLocaleString('ko-KR')};
 all('[data-pay]').forEach(e=>e.dataset.blank=e.textContent);
-// 결제 화면을 거치지 않고 연 전문은 결제 정보가 없으므로 HTML에 적힌 일반 문구를 표시
+// 결제 화면을 거치지 않고 연 전문은 결제 정보가 없으므로 [학생 이름] 같은 변수 그대로 표시
 function fillPay(){const has=stack.some(s=>s.k==='payment');all('[data-pay]').forEach(e=>e.textContent=has?payText[e.dataset.pay]:e.dataset.blank)}
 // stack: 현재까지 연 화면. 전문은 읽던 위치(y)를 기억한다
 let stack=[{k:'signup',y:0}];
